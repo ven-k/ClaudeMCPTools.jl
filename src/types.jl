@@ -11,12 +11,12 @@ abstract type MCPTool end
 A Model Context Protocol server that manages tools and handles requests.
 """
 mutable struct MCPServer
-    tools::Dict{String, MCPTool}
-    metadata::Dict{String, Any}
-    
+    tools::Dict{String,MCPTool}
+    metadata::Dict{String,Any}
+
     function MCPServer(; name::String="ClaudeMCPTools", version::String="0.1.0")
         new(
-            Dict{String, MCPTool}(),
+            Dict{String,MCPTool}(),
             Dict(
                 "name" => name,
                 "version" => version
@@ -35,12 +35,12 @@ function tool_schema(tool::MCPTool)
 end
 
 """
-    execute(tool::MCPTool, params::Dict)
+    execute(tool::MCPTool, params::AbstractDict)
 
 Execute a tool with the given parameters.
 Returns a Dict with a "content" field containing an array of content items.
 """
-function execute(tool::MCPTool, params::Dict)
+function execute(tool::MCPTool, params::AbstractDict)
     error("execute not implemented for $(typeof(tool))")
 end
 
